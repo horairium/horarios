@@ -24,7 +24,7 @@ a{color:inherit}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--crema)}
 .marca img{width:34px;height:34px}
 .marca b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;white-space:nowrap}
-.marca b span{color:var(--ambar)}
+.marca b span{background:var(--ambar);color:var(--tinta);padding:0 .22em;margin:0 .06em;border-radius:3px}
 .menu{display:flex;gap:2px}
 .menu a{text-decoration:none;color:#b9bcc4;padding:.45em .8em;border-radius:6px;font-size:.92rem;font-weight:600}
 .menu a:hover{color:var(--ambar);background:#1b1e25}
@@ -126,6 +126,11 @@ footer .marca img{width:28px;height:28px}
 .acc .bt:disabled{opacity:.6}
 .acc .msg{color:var(--rojo);font-family:var(--mono);font-size:.85rem;min-height:1.4em;margin-top:10px}
 .acc .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#8d919a;font-size:1.5rem}
+.acc .campo{width:100%;padding:12px;margin:0 0 10px;background:#000;border:1px solid #333845;border-radius:6px;color:var(--crema);font:inherit;font-size:.95rem;resize:vertical}
+.acc .campo:focus{outline:2px solid var(--ambar);outline-offset:1px}
+.acc .otro{margin:16px 0 0;color:#9a9ea8;font-size:.9rem;text-align:center}.acc .otro a{color:var(--ambar)}
+.acc .msg.ok{color:var(--verde)}.trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ia{color:var(--ambar);font-weight:800}
 @media(max-width:1100px){.c i{width:14px;height:25px;font-size:.82rem}}
 @media(max-width:980px){.portada .in{grid-template-columns:1fr;gap:40px}.menu{display:none}.linea{grid-template-columns:1fr 1fr 1fr 1fr;row-gap:34px}.linea::before{display:none}.billetes{grid-template-columns:1fr 1fr}.priv{grid-template-columns:1fr}}
 @media(max-width:620px){.reloj{display:none}.marca b{font-size:.82rem;letter-spacing:.08em}.fila>:nth-child(4){display:none}.fila{grid-template-columns:auto auto minmax(0,1fr) auto}.barra .in{gap:10px;padding:10px 14px}.marca b{font-size:.74rem;letter-spacing:.05em}.marca img{width:28px;height:28px}.c i{width:12px;height:22px;font-size:.72rem}.panel{padding:12px 10px 10px}.linea{grid-template-columns:1fr 1fr}.billetes{grid-template-columns:1fr}.dst{grid-template-columns:52px 1fr}.dst .ok{display:none}.faq summary{grid-template-columns:40px 1fr 20px}.faq p{margin-left:40px}.portada{padding-top:44px}}
@@ -134,7 +139,7 @@ footer .marca img{width:28px;height:28px}
 </head>
 <body>
 <header class="barra"><div class="in">
-  <a class="marca" href="#"><img src="escritorio/logo.svg" alt=""><b>HORAI<span>RIUM</span></b></a>
+  <a class="marca" href="#"><img src="escritorio/logo.svg" alt=""><b>HOR<span>AI</span>RIUM</b></a>
   <nav class="menu"><a href="#ruta">Cómo funciona</a><a href="#servicios">Qué hace</a><a href="#destinos">Exportar</a><a href="#preguntas">Preguntas</a></nav>
   <span class="sp"></span>
   <span class="reloj" id="reloj">09:00</span>
@@ -143,11 +148,11 @@ footer .marca img{width:28px;height:28px}
 
 <section class="portada"><div class="in">
   <div>
-    <span class="etq"><i></i>Todo en hora</span>
+    <span class="etq"><i></i>Motor con inteligencia artificial</span>
     <h1>Todo el colegio,<em>a su hora.</em></h1>
-    <p class="lead">Grupos, docentes, aulas y recreos en un solo horario que cumple el Anexo IV. Tú completas ocho pasos; el motor hace el resto y te explica cada decisión.</p>
-    <div class="acc-fila"><button class="bt am entrar" type="button">Entrar en la aplicación</button><a class="bt li" href="#ruta">Ver el recorrido</a></div>
-    <div class="datos"><div><b>8</b><span>pasos guiados</span></div><div><b>0</b><span>conflictos en el ejemplo</span></div><div><b>6</b><span>formatos de salida</span></div></div>
+    <p class="lead">Grupos, docentes, aulas y recreos en un solo horario que cumple el Anexo IV. Tú completas ocho pasos; su <b class="ia">inteligencia artificial</b> busca entre millones de combinaciones, elige la mejor y te explica cada decisión.</p>
+    <div class="acc-fila"><button class="bt am entrar" type="button">Entrar en la aplicación</button><button class="bt li pedir" type="button">Solicitar acceso</button></div>
+    <div class="datos"><div><b>8</b><span>pasos guiados</span></div><div><b>IA</b><span>que razona cada horario</span></div><div><b>6</b><span>formatos de salida</span></div></div>
   </div>
   <div class="panel" aria-hidden="true">
     <div class="cab"><b>PRÓXIMAS CLASES</b><span id="dia">LUNES</span></div>
@@ -173,7 +178,7 @@ footer .marca img{width:28px;height:28px}
 <section class="sec" id="servicios">
   <div class="tit"><span class="num">SERVICIOS</span><h2>Lo que lleva a bordo</h2><p>Lo que normalmente se cuadra a mano en una hoja de cálculo, resuelto y explicado.</p></div>
   <div class="billetes">
-    <div class="bil"><div class="cu"><span class="mayus">Motor</span><b>Busca sin descanso</b><p>Varios núcleos a la vez hasta dar con un horario sin conflictos, y después lo pule.</p></div><div class="ta"><span>⚙️</span><small>BILLETE 01</small></div></div>
+    <div class="bil"><div class="cu"><span class="mayus">Inteligencia artificial</span><b>Piensa por ti</b><p>Un motor de IA explora millones de combinaciones en varios núcleos a la vez hasta dar con un horario sin conflictos, y después lo pule.</p></div><div class="ta"><span>⚙️</span><small>BILLETE 01</small></div></div>
     <div class="bil"><div class="cu"><span class="mayus">Alternativas</span><b>Te dice cuál elegir</b><p>Genera varios horarios distintos, los compara y argumenta cuál es el mejor.</p></div><div class="ta"><span>⚖️</span><small>BILLETE 02</small></div></div>
     <div class="bil"><div class="cu"><span class="mayus">Conflictos</span><b>Con propuesta de solución</b><p>Si algo no cabe, explica por qué y qué cambiar: docente, grupo, materia o espacio.</p></div><div class="ta"><span>🧭</span><small>BILLETE 03</small></div></div>
     <div class="bil"><div class="cu"><span class="mayus">Apoyos</span><b>Nunca te quedas sin</b><p>Al menos dos apoyos por franja, y parejas de peer to peer por trimestre.</p></div><div class="ta"><span>🤝</span><small>BILLETE 04</small></div></div>
@@ -186,7 +191,7 @@ footer .marca img{width:28px;height:28px}
   <div class="tit"><span class="num">SALIDAS</span><h2>Destinos de tu horario</h2><p>Un clic y sale listo para imprimir, enviar o importar, sin volver a teclear nada.</p></div>
   <div class="destinos">
     <div class="dst"><span class="pu">A1</span><b>Raíces<small>Archivo de importación de horarios, con clases, cargos, apoyos y recreos.</small></b><span class="ok">EN HORA</span></div>
-    <div class="dst"><span class="pu">A2</span><b>Peñalara GHC<small>XML para abrir el horario en Peñalara.</small></b><span class="ok">EN HORA</span></div>
+    <div class="dst"><span class="pu">A2</span><b>Otros gestores de horarios<small>Ficheros de exportación para abrir el horario en otros gestores de horarios.</small></b><span class="ok">EN HORA</span></div>
     <div class="dst"><span class="pu">B1</span><b>Familias y claustro<small>Un PDF por grupo y otro por docente, con el logo del centro.</small></b><span class="ok">EN HORA</span></div>
     <div class="dst"><span class="pu">B2</span><b>Sustituciones<small>Excel con una fila por docente, franja y día.</small></b><span class="ok">EN HORA</span></div>
     <div class="dst"><span class="pu">C1</span><b>Inspección<small>Informe de áreas, carga lectiva, tutorías e incidencias.</small></b><span class="ok">EN HORA</span></div>
@@ -197,7 +202,7 @@ footer .marca img{width:28px;height:28px}
 <section class="sec">
   <div class="tit"><span class="num">SEGURIDAD</span><h2>Tus datos viajan contigo</h2></div>
   <div class="priv">
-    <div><span class="ic">01 · ACCESO</span><b>Con contraseña</b><p>La aplicación va cifrada: sin la contraseña del centro no se puede abrir.</p></div>
+    <div><span class="ic">01 · ACCESO</span><b>Con código de acceso</b><p>La aplicación va cifrada: solo se abre con un código personal que se concede tras revisar cada solicitud.</p></div>
     <div><span class="ic">02 · EQUIPO</span><b>En tu navegador</b><p>No hay servidor ni base de datos con los nombres del profesorado.</p></div>
     <div><span class="ic">03 · COPIAS</span><b>Cuando quieras</b><p>Exporta un .json para llevar los datos a otro equipo o al curso siguiente.</p></div>
   </div>
@@ -208,7 +213,7 @@ footer .marca img{width:28px;height:28px}
   <div class="faq">
     <details><summary><span>01</span>¿Necesito instalar algo?</summary><p>No. Funciona en Chrome o Edge. Si quieres, desde el menú del navegador puedes instalarla como aplicación, con su icono y su ventana.</p></details>
     <details><summary><span>02</span>¿Dónde se guardan los datos?</summary><p>En el navegador del equipo donde trabajas. Para llevarlos a otro ordenador, usa «Exportar datos (.json)» y luego «Importar». Haz una copia de vez en cuando.</p></details>
-    <details><summary><span>03</span>¿Puedo probarla sin meter mis datos?</summary><p>Sí. En «Inicio» pulsa «Cargar ejemplo»: es un centro inventado de 25 grupos que genera un horario sin conflictos.</p></details>
+    <details><summary><span>03</span>¿Cómo consigo acceso?</summary><p>Pulsa «Solicitar acceso» y deja tu nombre y tu correo. Cuando se apruebe, te llegará un código personal por correo. Dentro tienes un centro de ejemplo para probarla sin meter tus datos.</p></details>
     <details><summary><span>04</span>¿Qué pasa si el horario tiene conflictos?</summary><p>Te quedas con el mejor horario encontrado, con los conflictos marcados en rojo y propuestas para resolverlos. Puedes bloquear lo que te guste y volver a generar el resto.</p></details>
     <details><summary><span>05</span>¿Sirve para Raíces?</summary><p>Sí. Importa los códigos de Raíces del centro y exporta el horario en el formato que Raíces acepta.</p></details>
   </div>
@@ -221,19 +226,33 @@ footer .marca img{width:28px;height:28px}
   <button class="bt ti entrar" type="button">Entrar en la aplicación</button>
 </section>
 
-<footer><div class="in"><span class="marca"><img src="escritorio/logo.svg" alt=""><b>HORAI<span>RIUM</span></b></span><span>Aplicación creada por Ignacio Gómez del Agua</span></div></footer>
+<footer><div class="in"><span class="marca"><img src="escritorio/logo.svg" alt=""><b>HOR<span>AI</span>RIUM</b></span><span>Aplicación creada por Ignacio Gómez del Agua</span></div></footer>
 
-<div class="acc-bg" id="acceso"><form class="acc" id="f">
+<div class="acc-bg" id="acceso"><div class="acc">
   <button class="x" type="button" id="cerrar" aria-label="Cerrar">×</button>
-  <span class="mayus">Control de acceso</span>
-  <h3>Entrar</h3><p class="sb">Escribe la contraseña del centro.</p>
-  <input type="password" id="c" placeholder="••••••••" autocomplete="current-password" aria-label="Contraseña">
-  <label><input type="checkbox" id="r" checked> Recordar en este equipo</label>
-  <button class="bt am" id="b">Entrar</button><div class="msg" id="m"></div>
-</form></div>
+  <form id="f">
+    <span class="mayus">Control de acceso</span>
+    <h3>Entrar</h3><p class="sb">Escribe tu código de acceso personal.</p>
+    <input type="password" id="c" placeholder="XXXX-XXXXXXXX" autocomplete="current-password" aria-label="Código de acceso" spellcheck="false">
+    <label><input type="checkbox" id="r" checked> Recordar en este equipo</label>
+    <button class="bt am" id="b">Entrar</button><div class="msg" id="m"></div>
+    <p class="otro">¿No tienes código? <a href="#" id="ir-pedir">Solicita acceso</a></p>
+  </form>
+  <form id="fp" hidden>
+    <span class="mayus">Solicitud de acceso</span>
+    <h3>Pide tu código</h3><p class="sb">Revisamos cada solicitud. Si se aprueba, te llegará un código personal a tu correo.</p>
+    <input class="campo" id="pn" name="nombre" placeholder="Nombre y apellidos" required maxlength="200" autocomplete="name">
+    <input class="campo" id="pc" name="correo" type="email" placeholder="Correo electrónico" required maxlength="200" autocomplete="email">
+    <input class="campo" id="pz" name="centro" placeholder="Centro educativo y localidad" maxlength="200">
+    <textarea class="campo" id="pm" name="motivo" placeholder="¿Para qué quieres usar HORAIRIUM? (opcional)" maxlength="1000" rows="3"></textarea>
+    <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="bt am" id="pb">Enviar solicitud</button><div class="msg" id="pmsg"></div>
+    <p class="otro">¿Ya tienes código? <a href="#" id="ir-entrar">Entrar</a></p>
+  </form>
+</div></div>
 
 <script>
-var ACCESO={"s":"l7yeBaOu6nXfmsF18l4k6w==","i":"knWfwB8rOBzuA7AQ","n":310000,"app":"app.dat"};
+var ACCESO={"i":"30aE5TafbYn1N8xl","n":310000,"app":"app.dat","admin":{"s":"2SiiDgboV/uSNnGnK5y27A==","v":"mXxHJHpI81/Lv3m3","k":"F5d2oP33DkWRFHUXnjSrgOqfMgBMv5ZZ/NFyo684w8wl9ceo+v7oqdihNwE87rbt"},"c":{"6Q3W":{"s":"1hF9QsQ+vZG/L2ypZtQwtQ==","v":"XIrnEEV7aKtYHPDt","k":"bhV2f799nT/Cah1y/0kdi20n8fu0ck9Vz6x5WM4NfS13UMEqes3323Wmp2lPeg3q"},"4Q2K":{"s":"yr8tBUvXSW6MlWyY1OEUNQ==","v":"4khqdHWct7/pkL/5","k":"j1hqknQHgryr10RfIVtyVwZoxjqzME5dSlZi2P6CCYjmg4D89TRVCV8AXZlmXAMP"},"MZA5":{"s":"SrVw+hMCyexFZD9IbCBypA==","v":"i9KEbu1AhWEzPHXC","k":"fJzZioXAIqFn94+CT4o86Byi+EfowQWQ6iKjZ2GUH1A96Tz5CH/f3S1ODvM6A3sx"},"XZXV":{"s":"ifWP4D4wM5ZZPlbGbhX0Dg==","v":"/ISAvKKvSc+5xmVW","k":"7+CAWblTtemy5RGGTwS1bGeTZo5eQjq+u+S6vEiim/lp21+/Z77FRYOTFzY08hXl"},"RQ54":{"s":"BEY0JE2j6H15DbmG3xqvUQ==","v":"lsV037DO2qdXoEfY","k":"VUHxUBJUsGfR+OSB2H0l+BockYGcq1UdUlecFObXBWz+LPTnjFC1b4J4LY4KoQFv"},"3J5D":{"s":"u/bb7zXF+UKMDCwsqyo4Jg==","v":"EfE97EsV0c0gVmEn","k":"ABPdVPUKMrohrj/X2Mq2Y2s34THw/50kJVBI6HaEU6FDUMQfikQWg54QqawWrF8x"},"S3UD":{"s":"RSoJSdLJUqPD0MDINWJS3Q==","v":"1Y+sZLaKeouEb5VK","k":"qXERflFxzWjIkI89Hie6A7fDRJJDsQQ1Ut/B3zp25AOnb3NsPKxngVEF2wz+BGeq"},"GLPC":{"s":"JlJB/bVyjAs6sXJ6/DZ6UQ==","v":"sgLWAB47FIij333T","k":"2h3PPuD4AGryaurcdz6K9vbFTrvqi888rx166lT5m4wffa5NEtFpqjzwlKbmmHue"},"M7FK":{"s":"9V6AQOIKRaWSV/2dnivvrA==","v":"IAH2cPOkV0BebL5Z","k":"vxEvibXybc71X9NkGuETPX8PuC2K24/kWp8WbK3FB6M9VtEy9SBA06ZR8ytuap0M"},"G43Q":{"s":"bitPMMGGp3i098dD0NkTVg==","v":"laG4/pYvumomEoNB","k":"5JYHddc25igoc3paBpbCr9VH7zV4ujbajhAbwI1Jab9dONEjNqW9P3Qk4AKDbQ16"},"N8VQ":{"s":"rvlxiOdSJImxoEed0l5icA==","v":"ECwMmiOjxJy2On1X","k":"rbx//iIGVlXoCwhgPyH4Tc9aCvrEn60erF74pKjnUeHBzT1FzMyuG+EJGM87loPO"},"DKFH":{"s":"uC4ZGBhup+9M7r9rwdgxeg==","v":"6T2DUG3LytMlQtQQ","k":"YuPPMKOAiesrKle5NqCDWSO5SLG59H933mCTjtBhYN75CR0bLuVtACJ0NxrNFKsr"},"L2YK":{"s":"qsx6JryZdH4eba1sBuamWA==","v":"0x5gZqfBlZtcoM9E","k":"RDy3qtMPRksXtqS7iSRx0E/ErT0TPWRAs6J7Rdh84PQNcVBxSGWi0c04Bl57CEMb"},"MGXM":{"s":"KVD9bpiEUjVpTlYXU4PRWg==","v":"F/BMjEhLZy2ekH+M","k":"Ld++4BK8PMYYNR/xfujlv2SqtpGwoszpcDmbpfAyRY/Z/k/lPv+IkXeoFom9tat8"},"8XPF":{"s":"E1r2+QA3hBKKrUXp/682zA==","v":"YymlDU1ylbw0Sitj","k":"JvD/qM6JEZ0XublSW7b/c2HK929a9b5pA/ZyEUqperBbhzC3/2oK/DPWee5AoECB"},"S8DD":{"s":"asqPQeiWxpp2wQHXarOPLg==","v":"R3Cam0vKlhsL9Ps4","k":"/x4iPKVVEazCUIvFaZmJx3b4kyoRVVSqy3I3tcx2aGEaipF4ADIRdxm0+wqRm9D+"},"GPWL":{"s":"nhPuHCd+SAl5VbKDhPseAw==","v":"DFcEoxRQasWq4r22","k":"AFDNI4J8oU1fbxsEavJQiAmCr8Ibfq578icgMvvEqKP3esAeTJDC3ZisWi9xqhRb"},"RG29":{"s":"cN5M8EuQ8+ZqWwsbHRsj/g==","v":"FyUKSe4xE/GE80/a","k":"TpKJDf3MSQRLHnV8+oYpITRX05/okjUQU6+qEuNxcdnqhCRNj1hTQu9isQwghlIi"},"8Y4L":{"s":"IY1ZgZkDlUFdAN8w6fBwvg==","v":"JtlO38efS+cCXRj6","k":"27wTPISAnjm6q0HrxR6h3oZdWxJRxvgN0GQsLmTWkIJzJ8fn2dS7z8YEpjArdprM"},"VJQM":{"s":"vZtUe9y1sN2ynr3MnN8nnQ==","v":"ac5u3+gWj5q46OG5","k":"AcLXCc7vtawtQ1lwrXZVs6a7gt6q/fmsRmzaukmrScNDBnzYmO2gQy3zSrtvXpdg"},"J5C7":{"s":"Hx2FEk2/umsrxkjUUUWQ/w==","v":"Q4lC4LrbifoDKAhd","k":"FS815P+5kuDfDG75sYf8GF6DU07fbkU4PtJ2MNVgrZYVqeVk8BybCzDRh7kdKLTo"},"V9QZ":{"s":"rMt3sit4+8GV1/oaErc7jw==","v":"V1Nip3GR2Ts0OL1z","k":"1P8oxiu3SqQUCpigUtUwnhByjiIt2OwlmbBC3hu4sIviG6qJwdXcqJmc35qtrlcE"},"TGRQ":{"s":"UvlPbGQ8Sk8AolW7m/b4Lw==","v":"nSuKc/NBjIcrvztS","k":"BZXrF4qWYXGVb2aO1pbZxWoF6suMTNnSw1F4/4kJbLxVW/gJZ1ZsaEkKB/yXEHo0"},"HQUJ":{"s":"Q1MhgwlXNnXbKJQfeZXDuQ==","v":"ynlPRSwg8ykzsKHp","k":"VX2j+EIsSyzIg5+SS6QK9xWZzOpLhBTNN1SXPOptl/vZxZ6D/+CWPwjUtoBJTOA9"},"LQAB":{"s":"B6xQhZd6oyHtRl6TC2i0Qg==","v":"/loQbeJx149p6kbu","k":"Z7AfXmaWl/GVxzKepVQiVuBrRaeN9HBr8cbDP4WDp53oyBmyh1i5hSEPvqv8V4EN"},"JRK5":{"s":"aqgbYlgH4cY/R4YWWKKyIw==","v":"cIENy12tSKHrh7ep","k":"EURmHmH10gggHwcYsKevbdEj9PwPFEBSQcsh2QCT/4iGq2rfWMieRq3IgVYQPbXU"},"4FGF":{"s":"1GskQjsmqR3n4l8oz6rKGQ==","v":"/flctQdmbw66CgDw","k":"JbLgPgLHh2ARKLlfa3CRxFDRn/1z5g47YJVjs8w3GLl4j2dfcBCTN0mXMm0HoCw5"},"QF2X":{"s":"Teh1NRsq/fGSKIYLkdClpw==","v":"nRIoMckn8aJhH84s","k":"oS8jLPDNwd7IwKjB8lRAjquUNP++QhhkVliawWUBAA/B2RTReT2URfoSOqGoFFz9"},"CVAP":{"s":"XQNu20oj6/RHKXcoyNK76A==","v":"AaD47hmFGvr3cR43","k":"C6EMd4ElLs78jmELxGfiQLOc7FQn+nvdUkdvWLbZLYapo1/HWIHmo0KneEMMUmHW"},"5PNQ":{"s":"n1mRRh+msu1OkkUaVFLyFQ==","v":"fMJg6V39sWcs6arm","k":"RHc43DSSdcFi6vm27KLePVUH9eYXqYsxlILKXYqUOwZTcFyiVjEckMQ81RumKlX9"},"CLBJ":{"s":"b8XeusPzvyBN1Af7ZwPmCw==","v":"uXZoKDmyA5yoQ3id","k":"lXPOCMqcjR5+JlmlXcJ1orzNjN5Knt9SYY8H+ezihg2TLm6k5tchDMCqnwiVnOwx"},"RLM6":{"s":"VaBgNDqhcNhUmvOSPwk6KQ==","v":"OyKAhXfsVETbDLin","k":"I1t2fk5GfvfxXWWDhXLVrfIJeJ9TuzL6rWH46tFDqZrIxLgNBs9tZND1KbUGgC9U"},"Y3NJ":{"s":"S9d+ck55dJ2duZ78LiZnjA==","v":"IDz/MYCv9fi17q0R","k":"Q8QiTnRbpTBVgYGj5b6EY1M5rmtnb3jKEE2KDczgyG0dbM5zzV4aB7ceJ4bnCb/J"},"LJXM":{"s":"M4ryd8rpy3xq0kvUKQ+ToQ==","v":"chTHYv5wK45AtTIB","k":"1ADMlElfK7PpA5yRqzSkTtmL9Il1iXy78Ul1Nbt6HtFuVbfX1fthnqlj0sZ7agmt"},"ESTB":{"s":"n8iFW5TA9L+j5Fs6ic/wvw==","v":"xWS9dZ6QpmGHxH34","k":"jGGPCG5qgc7eEN5DjqfXDE2z640RxEzaZsyU4om3wfT2lztc5Z6ZG/pknQmdP5ID"},"4LUC":{"s":"U71M1l9c9o01lF3BkRZWGg==","v":"9mmaWOa6Hnttjj+H","k":"vLCuB/0xuwTEfvTWpzzWHa29fnTzuaYIjG3d5+ij7ZlauCYPuAvOPYh9NbdhrUsM"},"SJ68":{"s":"riIFeDqj2tfx26GnUwcVKg==","v":"CuielwoEatpHitB2","k":"bq2nzPg6ZiOsaU22kyrgi5gAEKRvM4dKl7cKrWFgAYCe5Fdqe2IBPC5GBBDK0RIr"},"QDCU":{"s":"IJ4ij3f2YNuwUhErfAIXuw==","v":"2tso2Ku5bwQTU+LT","k":"s8H9hlnDf5XPdAH0JUDOhPLeY4mrsPYQdksFg4sIbaQ8EfDVZCGVxA2w6WUaiMLg"},"CZS7":{"s":"67E5De7YZpDzg1B9Ay2oHQ==","v":"brB4gE1U47zqaVpr","k":"YAV1KW/k5PBw9eMsTR5CXc4oLeUGfxX5CwjpqX/eNx6k4xsFe/RvpMYLs+scv/jx"},"MRUM":{"s":"y+9hJmFuol919bQe/Y8vSA==","v":"dhTBno4urigazlPt","k":"Da50Bsh5CDPAOWN4JWTmmOAiHI1/ydwkHfTqwBTDuIlFByJaiJEt8e3anlNcg3AR"},"S2K7":{"s":"Y31eHnHU/mPZV1Lclmr1cA==","v":"4hZ9VKJwV16Z2O+M","k":"qh6PSH+Uc/jlj35MCEySbY5REyPzkJu+xedM0sAl6V020i0S4bsTnqv3ZTDoXiLf"},"UJ8Z":{"s":"6OaICibfhuVYFkaoji2jww==","v":"R+vh5i6uFjBEF8DN","k":"/V8o3FLWefKvXVBEYtBH6awTHVDkIbOtXi+OooIMlwJOjFnuZmi1+JS21WX5kKsE"},"DBCL":{"s":"lu9rC9JWCpOS+1JJKK4yhg==","v":"g+MenZUIwVtjy+RK","k":"aubrwYMB3PSmt2RUJxLzlmUEd/D7tNpSOID3Atq8Zz+voUUHiVbLkUqCFYwB9Wgu"},"GVQN":{"s":"cVJiFop/tPyVOWcnsYt4gg==","v":"2Jwp7pgxwcaAVTP6","k":"T0YpV118uxilsXoo52YpdccFYMLc1krMn9M4jeYKo2geTbhQFiNM74FOlgkOxWHV"},"DX2X":{"s":"nQHzwrifv3m6F6nLEiufiA==","v":"oXIk+GtBtS03Aqh7","k":"YMPIg077Vz0SbWjNs2t8u7MZXRGifT50yDj8JLob9Fhpa51bsTVoDPJmsJjDKEPW"},"7AMY":{"s":"SFx6Q9vfs/Z7wKdLXdc+Ag==","v":"F4Y3HSaphqu5iGvx","k":"Kf1jESVYGT6KCZIxWwDs0NHxUZH3P4VC/Y9UosVDyczDAGDO3Icn7pSaC0vE9Ng8"},"SKN9":{"s":"4/buxkR2SjBAt3bfa6wxWA==","v":"pUpHPWtofyTII/uc","k":"YYgth/77CPVhNEYLJPtyBUyDlI0eDT3az6ogt4m3bXxonvsSn3lv2SVbVcw42o+Z"},"V7YD":{"s":"xTghjCZ2fV2Mxu36SCiBOg==","v":"zE+IdhR4U+aCy9vH","k":"xNLTiSL74gULCjg10EnIaO8c/+TvIh09EGqnz61rusFuSGOO+qef+WZPju2zIRln"},"T7JC":{"s":"GwrF7+5bS3k9uf1MoMPeIA==","v":"ZHi7UCw3wzNOgDiv","k":"1LblQjibo7NYW49Ddf9hrOhhK/Q5EchxwLOUKb4L/n++IGijRy964D9RdtlurGWj"},"A6P8":{"s":"+yPUQg40NMXldIF/S+1uHw==","v":"cUAk6ptUiUQkmpE8","k":"gGSiaiaaw5YlEm7v5ZKMgzSZCQooZ5zyq0dGbl6vUp5DI+begfKjm6gLNhsJPHYE"},"DUZB":{"s":"MLWR7/smDH4V/HMKyq5BEw==","v":"nwOmmisMt1uzRiPu","k":"S8vSPaNyUDjBfn3u0Qmxr5FXA25Q/GtwZl+kBNYZ2N5Ps0x08DkAxEIhbvvhO5RK"},"YDBP":{"s":"GM+oPvSPeLssNBG3hcD8Ag==","v":"lMhrZU01Ii1xkJZM","k":"8sSYgspcK3IyIqDiHWmwoUuHuI+KBYooEag8SSdO+6jSGquCzZsnl8dwB8mScNFI"},"BWVD":{"s":"ugQCRLQRUMrwk2e7/9Zg2A==","v":"lqPatxGyh4Au9q+D","k":"oWt/rAo3CqT+MZEfU1ORHgFV0GnHzx9Eqop7grhmPSoa5+97YUTaLVvmfDl9h9jR"},"KLMQ":{"s":"ZNBaisTKGodGqMC6XA0Ocw==","v":"6xnIkSwxrkzFaCqr","k":"29zIPyBb/L3ROt9PP7x8+Y0ffVgDGfy4TOpyoCbdPWPOoycmjEQWy7sdgGEb/Uon"},"5NJ6":{"s":"Y/QLHG6+6qpDMg2M0LUl1g==","v":"fDuAoDXgTuPScL+v","k":"IxBNnkWvpW5++DYjVVfifJFX0uK6wiVA7xvQ2U2dDNo5i2/ebW+u6MZgiioq0xTA"},"95HQ":{"s":"WbuR0QiKHkvQh9GyLhqc9w==","v":"wTASr55TQWhPrn2y","k":"Y9rniMzXWGhNXmWtX+rt00kd+L5ez8hywqMRb/Z9wAmY61wy/eC72y6W7OyMcPGt"},"CKGZ":{"s":"U1cc9deEexG7xRD4pNDsbA==","v":"/9afT6VdOKtMmsf3","k":"+Kqk4UMfwNT7eE5oN/RyimNi1ssUPk23Rpbhtwd63rzjyzR1ln0j3h21KlBgEq04"},"4XZW":{"s":"iprmhOssaBQsSFSHGoe7gA==","v":"wi25j10G43GnueJu","k":"MVxsa/SqUrNZemZi+9JcipOBUU3gK+hyQilla5z4VGJtZcXCnArL+Zru0+PjALgV"},"982G":{"s":"kN1VgfWPnQh374VELhnFEw==","v":"Q0AozQlsyaOndSh4","k":"i3YC9lIC8P14/eYvfSm0DOklCMevTR1FZ4Y8AoF2uy2IyT4cKDqf7rsN91FCoHYZ"},"W96Z":{"s":"Lb25qWLFgHflzmY6tWU/Sg==","v":"yRtAJvJJEj4OplMv","k":"omhDxKROAxZIlc2mJshnm5Cwkzl4FOkYcIpgB5kn5s1z1YMO6gp1up5RGh1Je36P"},"H5V6":{"s":"ylpYZNfFg9duXHYpDExrTQ==","v":"2AieWySoDf20BBIq","k":"tqvG4dZnb5turP/Pq0PKf+nztkz9xvPPKLSYrCXmk+BY85c4/TjDOc7jUobRyDZB"},"VZ8J":{"s":"O8G2q9p3L9GNrfDMBMyIdA==","v":"sr0Bp1yDk85NNU2P","k":"iR8qpBDWpP5/6LmJNIsW3pNnD6rrtp3+9g3wGRIc8Zbk/Iuj9w6uAr62V6gg4Iad"},"TF6U":{"s":"0vJkW6fEIdgeyv+6WCzs8A==","v":"yZurYbvYsTfob1sD","k":"To+6fY1QLWaNODgn1rAPbEm2IaNibAPM5iT5UJPshdNa+QCwk2u1bMu+t2+BaD6j"},"UATV":{"s":"u0jb4Bobjue0rEaEkgnqRA==","v":"WkPeCEyyqxxWSKe9","k":"Dn+UVNJPSlW88ChKBLyWAsw8Yty45fsqlN54dKmUsyho7d8URj91TcmkBYu5vYET"},"4GBJ":{"s":"e7iA0fK5nOLi8DKcwiElyg==","v":"LUsdk+XIXlXORdqR","k":"3TMjmBFjxHmZC1H6/LQB470/C7TrRNwbIqN84XRXbBxZ7+auIwGxA/5HC3C0WF1b"},"JWRV":{"s":"0a/9huSwYTxOmLmFUmrJHw==","v":"2cxHarunf1vF1k6I","k":"Lf13oNW+Cx6ZmVWe5kpO8MPQFbhRK8btmKhccxvWRoOUUNbZj13+u+dACWEOleja"},"HF6T":{"s":"rvdF4mOaDibmJfoUkJ5m1g==","v":"ootZpj6qCgFCRUmr","k":"s4RYI7fg85Um74HlpjAN7BAUHuw5oSXqkRP0oAgd17uyC7+fHkuGi9HAkN2V3EZR"},"V6DX":{"s":"5frABqXoOfGBQACtoNsgbA==","v":"nk2REg7RF6UH1n8b","k":"GECvHYyn4o0KRaD7ChzYRIrnzI4fJSFMpAJwHuI+AqHD7PINmdlYgxWGGVHKOyMG"},"N52G":{"s":"2jcrk7k5zJ6NcYJ3LpeN1w==","v":"dSQutJsIivIqOcbN","k":"WI01mfaIzR5Xva79WZnBWDnmU1gKxuwOcHiTYvh5hqbIY0EeO9yAB/gxpC+oFIQD"},"3DAL":{"s":"VOZwhfLD2QXkNp3COpUjrQ==","v":"F8iO7T27RxtckMCG","k":"tgGwscXo824H6vrt0KFe4C+R2o4K2eFIUJHxFi46ghyIBQ5+PNPzdNyS9h924Jsv"},"H4M3":{"s":"+98Z43UqGZVqKNm4ghpsqw==","v":"ZkM1vkAqkBqTIQW2","k":"mUGWSYg25WfNPsMxziq/ibmKAWHIqbpjp0cDQpT5rJaNh2Ty17eQQ4UBzwL/nW+t"},"UJ4M":{"s":"ssVl0ZS2b6yhw6NHBdV24Q==","v":"A7+47NP5blEFmLMV","k":"sJ4TQBZrGNIhws1lJb7zrV7Bs7HXZlJxl+DL8g43enzNrfBwpDRbXhGuNPcWUGsu"},"JXRP":{"s":"Mt/l8PXkDfQ/1r1cnLBrHQ==","v":"HtqKnuAB0p+xRLmC","k":"n0Rz4vTFP+fTP7mOgCyMMPn/LSGGbF6mm7E19BThtaYOhy6sF/GB/zVdZb/S863f"},"2HEE":{"s":"Sw23BQ4oqSLBO8tvqkBVnw==","v":"yDh59JI5Nm83dXzu","k":"r1bc6we8cYkBUT/Zm7ifBSBDXob8mbrnwjqFzIGwoyqF+NalG72aOrwg5Xv9woed"},"C55U":{"s":"v/x/43979AmCyyifwGPJyA==","v":"WupdzYY4Z5jjqV2t","k":"ewrQBuIJ17zfolt/aF08apWgAHSXyM3hBcmKLcuEdIeooeo8VgToCFwfvdBguwUo"},"HWK3":{"s":"S7ZTpvH/imi9dR744rmpGw==","v":"hGZpA9itYMQ5rfht","k":"Xpv47udjm7ZYclMZkebkuQ0VCaTSp3c66WJfBhr0BAdHUusky5ozkkH0mb6BZCwv"},"5FGG":{"s":"1cigQ9kbo1JS1WoeWex6SA==","v":"XHZf13Q2oEcJx5xr","k":"KAyeiBroZBZ03DpTe9Tr+vND0F4+ywEikhZ3110O0slO7yLXx+q7B1JnN41vyS5u"},"LQRA":{"s":"qIFB56KVX26M67mToXTzag==","v":"RTQ6xxDV9xeaOEjt","k":"vB/yl19OJXTJ/imyDzjdpCr+7clcYh1T10r8MrAs8NvO2CAR1Xvr55zHfIuZX/a1"},"SF6J":{"s":"iZb0lcHcanh30QBDmQ5Hzw==","v":"wphwT7p34tFK+V6b","k":"DNJFbBzucgATdaaZRi1I4ezkfaNMyfrxev60Bj1BPHeQIuj041l4J4tnO35QduPm"},"HWUJ":{"s":"d/JPAxclPU8SYIqQbcNz+Q==","v":"qiP6m4//d86BQXlk","k":"bdDnQdJ/iojeGbTAP+YO3Ou/6h2sFlCelCJOcJ/4xfeekYPzpcJ38ozK06bdIzTM"},"TRPP":{"s":"Wo9Zhc4w6d+yjsZiYtotdA==","v":"knEKeDmI0pcsaOI0","k":"xP6ucZPTcl+GcCMilJHNfJLXiJlkzc0Fa/zGnmbxr+PWVX5PXkya1j3C+FRXaZlw"},"K77V":{"s":"GxsL6FJ2SNX0Oo1+0lNazA==","v":"7FpgvVuo4HG6ATZg","k":"FFdCltBbBhUjk3GKzQMCh9p96f4g8RmzbxXmIbXYuJ6F+R/FONUTq9RblshP9nEp"},"SXA8":{"s":"kz7HnnT31F1wz7RtnLRyZg==","v":"pPZ97VMTZzoeIRWX","k":"4Fi3y37rbUplLR1hee8SnM0IGyOOEsUmd5NB/qzAGkWG+CYnd2DvU10QkFcjx1kf"},"EC3T":{"s":"nraFecUXal0rA8aCgGaX4g==","v":"IVLaPi8j/H+HMAQh","k":"o2IfpEMrzjyxkLBPyIV5XIHw96CPG319dltowIeuduLI0FyZkxmRvpiwmcNkLLXX"},"SYED":{"s":"k+FcpSPcf1wSRcpB8d3Obg==","v":"X9jyZA9z3JTFyGQ7","k":"CRh8VFXfdww8msUOYfIK12pz27dW2kJYXoWjIoH+8uKb+REab/TXuL9f2kJVaOi9"},"HQS5":{"s":"KFDEJfdSpVYfmhBBlmwwpQ==","v":"rMjgspdy3sqXOHZJ","k":"o/StqsSUK6zM4SzlDn/j3a4yI4S9QXypYqSImr2r2AvUWp/ZUxRAAibvbntFeYNU"},"FKG8":{"s":"dMrMhJiSPD44jnRh9XHLuA==","v":"p0Cs4uSatcVrxKCp","k":"msInz0QXg8rOUg8T5pyieaU5ASzcz13HjqdGSuquBHfal9XKVuDKmYz6pt/e/XrA"},"GNMF":{"s":"rNKMjGQbuTOVRBb76kntFA==","v":"Z7DImk9g96aYcz3/","k":"tfKoqMqa2iZWqTqvwVypBgM/PcsF7pNSDkrcJc0By2MNNYy+5s+L7bQ3w3PFcitS"},"8U5B":{"s":"7s3MPzMK+huC/XoE+YiBzQ==","v":"x1qQBfDEhZAxsshT","k":"e25OMB25ZE7fbaGIjnN+IJmoF3SL8UYDHyfTf3un7DxveXr9SZwi/F+Oh1iw9d/u"},"B4UK":{"s":"E5nJ8+7ggU9Qm99RuSM2kw==","v":"rGz17yv6m/R3GO/l","k":"EG2PPB0sUok4vs1npPak76XAEddaPU/ev3jtUB4qonyUL/twQkot9mf8WtKKri5E"},"MAP3":{"s":"g5ujm1nwqjPS77Ou7OInLw==","v":"HDpUNG0D9BKX2e+m","k":"bCRVFBYLXWC0or/c4ac1rV2iNMdIRunuIHSysVU65do3dRF5nQITMgLPq9tCMCcu"},"GX7J":{"s":"ocTvXSmokl6Cm6DX0yr4xw==","v":"EOuIN4/JA08qel4C","k":"tGXMi63abgOTfIDDStK3WZ2uB4HTcADRI0muE0yE8mULVgflSSon4BH4kwFcV+MF"},"V2SS":{"s":"sEudcaX0geqwDO4yDc3bUA==","v":"cbpegITMKnDkOACT","k":"T+fU1RljlSVIgvW1qj8Mj1Z7sCU4e2XtK/7disFa2cg9TRBiBlxjKg491nEOX/H/"},"AAE7":{"s":"+eXA5mWDsuVz44uRIxJjZA==","v":"D6Pa+U04RJ1zzxkt","k":"QxAPpYxFccXe3kt2y9MiqNuTljD+IvcySTz+lXQ9squ25HmvqG+Hku2fqOp4N3lS"},"RQWR":{"s":"OlSxwImw6RR03HKQ6c32Ag==","v":"Bgobp3RRRCmJRFuD","k":"oVAt0tgnAk4qolweY0aWneTzlAPTWrGfY1+Nx0FT/Jwd5E5SNoveX+GY9U3pn9ZL"},"EAN8":{"s":"6XyA2hCinbA525d+aCW5vA==","v":"nVyRo0OmU5cjuFLu","k":"slt+Xt5XetXZ/w+7fH18Cy86B6Bi/7XmQ20Gp8Tl5cZD1hvUro40Zf4WAT+HrhwH"},"M6C4":{"s":"KO21c4l9Jm4lDuPbKGfgkw==","v":"n6Bd10x6AeRmlkA/","k":"ZI7u6MqqZaGyAtNJCbByxsnY2IM4ulmDB+fBTVpudwzwYMVKoHbzN+nB2d1CI+49"},"CPVE":{"s":"tJsapcvLVlcxUoCBLlvtow==","v":"12RXa8ki/POhf7iI","k":"gPUfRcvxrDsY10z+1B7CtPSL/1C0/1oyY8qrdezztHUBWVJSXxc6H9waX/89cRvf"},"AJYK":{"s":"JCIjiytyeZN7901CP0RKTA==","v":"z7fmhfnCthaCG7nU","k":"Ahde8PbksKiAh7gHRcKIHG5ld9Zq85AAyfCKveJRj0xkeoFxYnum7Z0Q+EU/9bpY"},"KTJL":{"s":"2adYa9yzWZhO+EYx+TZMTg==","v":"AI7KMH1tkQHtW4Qq","k":"MeeVDsF7KIoknJd+QLA7ui7kkwYp//i0OcupofMAGHA0B2OxudD/FFCfaP/OYrZ4"}},"sol":"https://script.google.com/macros/s/AKfycbwVY5dCvke9NV49NhRoZnm5G85uSNC5KIDAY-eK79MbIr1lSzavO_E88H50C8ECUvWp/exec"};
 (function(){
   /* Panel de salidas: clases inventadas que van cambiando */
   var CLASES=[['09:00','1ºA','Lengua','A11','En hora'],['09:00','3ºB','Matemát.','A23','En hora'],['09:00','5ºC','Science','A35','En hora'],['10:00','2ºA','Ed. Física','PAB','En pista'],['10:00','6ºB','Inglés','A42','En hora'],['10:00','I4A','Psicomotr.','SUM','En hora'],
@@ -256,35 +275,53 @@ var ACCESO={"s":"l7yeBaOu6nXfmsF18l4k6w==","i":"knWfwB8rOBzuA7AQ","n":310000,"ap
   function reloj(){ var d=new Date(); document.getElementById('reloj').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); document.getElementById('dia').textContent=DIAS[d.getDay()]; }
   reloj(); setInterval(reloj,15000);
 
-  /* Acceso */
-  var bg=document.getElementById('acceso'),fm=document.getElementById('f'),ci=document.getElementById('c'),b=document.getElementById('b'),m=document.getElementById('m');
+  /* Acceso: la app (app.dat) va cifrada con una clave aleatoria; la portada guarda esa clave cifrada con la contraseña
+     de administrador y con cada código (ACCESO.c, por los 4 primeros caracteres). Cualquiera de ellos la abre. */
+  var bg=document.getElementById('acceso'),fm=document.getElementById('f'),fp=document.getElementById('fp'),ci=document.getElementById('c'),b=document.getElementById('b'),m=document.getElementById('m');
   function b64(s){return Uint8Array.from(atob(s),function(x){return x.charCodeAt(0)})}
-  var G=ACCESO&&ACCESO.s?'horarios-acceso-'+ACCESO.s:'', datos=null;
+  var CIF=ACCESO&&ACCESO.i, G=CIF?'horarios-acceso-'+ACCESO.i:'', datos=null;
   function cargar(){ if(!datos) datos=fetch(ACCESO.app,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}); return datos; }
-  async function abrir(raw){ var d=b64((await cargar()).trim());
-    var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  async function abrir(dk){ var d=b64((await cargar()).trim());
+    var key=await crypto.subtle.importKey('raw',dk,'AES-GCM',false,['decrypt']);
     var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ACCESO.i)},key,d);
     var h=new TextDecoder().decode(t); document.open(); document.write(h); document.close(); }
-  async function derivar(p){ var x=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
-    return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(ACCESO.s),iterations:ACCESO.n,hash:'SHA-256'},x,256)); }
+  async function desenvolver(e,secreto){ var x=await crypto.subtle.importKey('raw',new TextEncoder().encode(secreto),'PBKDF2',false,['deriveKey']);
+    var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.s),iterations:ACCESO.n,hash:'SHA-256'},x,{name:'AES-GCM',length:256},false,['decrypt']);
+    return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.v)},k,b64(e.k))); }
+  async function clave(txt){
+    var cod=txt.toUpperCase().replace(/[^0-9A-Z]/g,'');
+    if(cod.length===12&&ACCESO.c&&ACCESO.c[cod.slice(0,4)]){ try{ return await desenvolver(ACCESO.c[cod.slice(0,4)],cod); }catch(e){} }
+    return await desenvolver(ACCESO.admin,txt); }
   function guardada(){ try{return localStorage.getItem(G)||sessionStorage.getItem(G)}catch(e){return null} }
   function olvidar(){ try{localStorage.removeItem(G);sessionStorage.removeItem(G)}catch(e){} }
+  function vista(pedir){ fm.hidden=!!pedir; fp.hidden=!pedir; bg.classList.add('on'); setTimeout(function(){(pedir?document.getElementById('pn'):ci).focus()},50); }
   async function entrar(){
-    if(!ACCESO){ location.href='app.html'; return; }
+    if(!CIF){ location.href='app.html'; return; }
     var g=guardada(); if(g){ try{ await abrir(b64(g)); return; }catch(e){ olvidar(); } }
-    bg.classList.add('on'); m.textContent=''; setTimeout(function(){ci.focus()},50); cargar().catch(function(){});
+    m.textContent=''; vista(false); cargar().catch(function(){});
   }
   [].forEach.call(document.querySelectorAll('.entrar'),function(x){x.addEventListener('click',entrar)});
+  [].forEach.call(document.querySelectorAll('.pedir'),function(x){x.addEventListener('click',function(){vista(true)})});
+  document.getElementById('ir-pedir').onclick=function(e){e.preventDefault();vista(true)};
+  document.getElementById('ir-entrar').onclick=function(e){e.preventDefault();vista(false)};
   document.getElementById('cerrar').onclick=function(){bg.classList.remove('on')};
   bg.addEventListener('click',function(e){if(e.target===bg)bg.classList.remove('on')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')bg.classList.remove('on')});
   fm.onsubmit=async function(e){ e.preventDefault(); b.disabled=true; m.textContent='';
     try{ await cargar(); }catch(x){ datos=null; m.textContent='No se ha podido cargar la aplicación. Comprueba la conexión.'; b.disabled=false; return; }
-    try{ var raw=await derivar(ci.value); var s=btoa(String.fromCharCode.apply(null,raw));
+    try{ var dk=await clave(ci.value.trim()); var s=btoa(String.fromCharCode.apply(null,dk));
       try{(document.getElementById('r').checked?localStorage:sessionStorage).setItem(G,s)}catch(x){}
-      await abrir(raw); }
-    catch(x){ olvidar(); m.textContent='Contraseña incorrecta.'; b.disabled=false; ci.select(); } };
-  if(location.hash==='#entrar') entrar();
+      await abrir(dk); }
+    catch(x){ olvidar(); m.textContent='Código no válido.'; b.disabled=false; ci.select(); } };
+  /* Solicitud de acceso: va al script de Google de HORAIRIUM (ACCESO.sol), que avisa al administrador; sin él, por correo. */
+  fp.onsubmit=async function(e){ e.preventDefault(); var pm=document.getElementById('pmsg'), pb=document.getElementById('pb'); pm.className='msg'; pm.textContent='';
+    var d=new URLSearchParams(new FormData(fp));
+    if(!ACCESO||!ACCESO.sol){ location.href='mailto:horairium@gmail.com?subject='+encodeURIComponent('Solicitud de acceso a HORAIRIUM')+'&body='+encodeURIComponent('Nombre: '+d.get('nombre')+'\nCorreo: '+d.get('correo')+'\nCentro: '+d.get('centro')+'\nMotivo: '+d.get('motivo')); return; }
+    pb.disabled=true;
+    try{ await fetch(ACCESO.sol,{method:'POST',mode:'no-cors',body:d}); fp.reset(); pm.className='msg ok'; pm.textContent='Solicitud enviada. Si se aprueba, recibirás tu código en el correo que has indicado.'; }
+    catch(x){ pm.textContent='No se ha podido enviar. Comprueba la conexión e inténtalo de nuevo.'; }
+    pb.disabled=false; };
+  if(location.hash==='#entrar') entrar(); else if(location.hash==='#solicitar') vista(true);
   if('serviceWorker' in navigator&&location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
