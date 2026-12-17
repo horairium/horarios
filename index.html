@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HORAIRIUM · Horarios del profesorado</title>
+<meta name="description" content="Genera los horarios de grupos, docentes y espacios de un colegio de Infantil y Primaria en 8 pasos.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14161c">
+<link rel="icon" type="image/svg+xml" href="escritorio/logo.svg"><link rel="apple-touch-icon" href="escritorio/icono-192.png">
+<!-- Portada pública de HORAIRIUM (versión web) («panel de salidas»). La genera escritorio/construir-web.js: no lleva datos del centro. -->
+<style>
+:root{--noche:#0e1014;--tablero:#14161c;--ambar:#ffb000;--ambar2:#ffcc4d;--crema:#f4efe4;--papel:#fbf8f1;--tinta:#14161c;--gris:#6b6f78;--verde:#3ddc84;--rojo:#ff5a4e;--linea:#e2dccd;
+  --mono:ui-monospace,'Cascadia Mono','SF Mono',Consolas,'Liberation Mono',Menlo,monospace;
+  --sans:'Helvetica Neue',Helvetica,Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 var(--sans);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.mayus{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700}
+.barra{position:sticky;top:0;z-index:40;background:var(--noche);color:var(--crema);border-bottom:3px solid var(--ambar)}
+.barra .in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--crema)}
+.marca img{width:34px;height:34px}
+.marca b{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;white-space:nowrap}
+.marca b span{color:var(--ambar)}
+.menu{display:flex;gap:2px}
+.menu a{text-decoration:none;color:#b9bcc4;padding:.45em .8em;border-radius:6px;font-size:.92rem;font-weight:600}
+.menu a:hover{color:var(--ambar);background:#1b1e25}
+.sp{flex:1}
+.reloj{font-family:var(--mono);color:var(--ambar);font-size:1.05rem;background:#000;padding:.2em .6em;border-radius:5px;letter-spacing:.06em;border:1px solid #2a2e37}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;padding:1em 1.5em;border-radius:4px;border:2px solid transparent;text-decoration:none;transition:transform .1s,background .15s,color .15s}
+.bt:active{transform:translateY(1px)}
+.bt.am{background:var(--ambar);color:var(--tinta)}.bt.am:hover{background:var(--ambar2)}
+.bt.li{border-color:#3a3f4b;color:var(--crema);background:transparent}.bt.li:hover{border-color:var(--ambar);color:var(--ambar)}
+.bt.ti{background:var(--tinta);color:var(--ambar)}.bt.ti:hover{background:#000}
+.bt.sm{padding:.7em 1.1em}
+.portada{background:radial-gradient(1200px 500px at 80% -10%,#262a35 0%,transparent 60%),var(--noche);color:var(--crema);padding:70px 20px 90px;position:relative;overflow:hidden}
+.portada::after{content:'';position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,var(--ambar) 0 40px,var(--tinta) 40px 80px)}
+.portada .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.etq{display:inline-flex;gap:.6em;align-items:center;color:var(--ambar);font-family:var(--mono);font-size:.85rem;border:1px solid #3a3f4b;padding:.3em .8em;border-radius:99px}
+.etq i{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 10px var(--verde);animation:lat 1.6s infinite}
+@keyframes lat{50%{opacity:.3}}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;margin:22px 0 0;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--ambar);display:block}
+.portada p.lead{color:#b9bcc4;font-size:1.15rem;max-width:44ch;margin:22px 0 30px}
+.acc-fila{display:flex;gap:12px;flex-wrap:wrap}
+.datos{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.datos div{border-left:3px solid var(--ambar);padding-left:12px}
+.datos b{display:block;font-family:var(--mono);font-size:1.6rem;color:#fff;font-weight:700}
+.datos span{color:#8d919a;font-size:.85rem}
+.panel{background:#000;border-radius:14px;padding:16px 16px 12px;border:1px solid #2a2e37;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 6px #111318;min-width:0}
+.panel .cab{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 12px;color:var(--ambar);font-family:var(--mono);font-size:.82rem;letter-spacing:.12em}
+.panel .cab b{font-size:1rem;letter-spacing:.18em}
+.filas{display:grid;gap:6px}
+.fila{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:8px}
+.fila.th span{color:#7c808a;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;padding:0 2px}
+.c{display:flex;gap:2px;overflow:hidden;min-width:0}
+.c i{font-style:normal;font-family:var(--mono);font-weight:700;font-size:.95rem;color:var(--ambar2);background:linear-gradient(#20242d 0 49%,#0c0e12 49% 51%,#1a1d25 51%);border-radius:3px;width:17px;height:28px;display:grid;place-items:center;text-transform:uppercase;flex:none}
+.c i.gira{animation:gira .32s ease-in}
+@keyframes gira{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);filter:brightness(.4)}100%{transform:rotateX(0)}}
+.c.st i{color:var(--verde)}.c.st.tarde i{color:var(--rojo)}
+.panel .pie{display:flex;justify-content:space-between;gap:10px;color:#5d616b;font-family:var(--mono);font-size:.7rem;padding:10px 6px 0;letter-spacing:.08em}
+.sec{max-width:1200px;margin:0 auto;padding:96px 20px 0}
+.tit{display:flex;align-items:flex-end;gap:18px;margin-bottom:38px;flex-wrap:wrap}
+.tit .num{font-family:var(--mono);font-size:.85rem;background:var(--tinta);color:var(--ambar);padding:.35em .7em;border-radius:4px}
+.tit h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:.98;margin:0;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.tit p{flex-basis:100%;margin:6px 0 0;color:var(--gris);max-width:62ch;font-size:1.05rem}
+.linea{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding-top:6px}
+.linea::before{content:'';position:absolute;left:4%;right:4%;top:27px;height:10px;background:var(--ambar);border-radius:10px}
+.est{position:relative;text-align:center}
+.est .pt{width:52px;height:52px;margin:0 auto;border-radius:50%;background:#fff;border:6px solid var(--tinta);display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:1.05rem;position:relative;z-index:1}
+.est:last-child .pt{background:var(--tinta);color:var(--ambar)}
+.est b{display:block;margin-top:14px;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;line-height:1.2}
+.est p{margin:.45em 0 0;color:var(--gris);font-size:.86rem;line-height:1.4}
+.billetes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bil{background:#fff;border:2px solid var(--tinta);border-radius:10px;display:grid;grid-template-columns:1fr 86px;position:relative;min-height:170px}
+.bil .cu{padding:20px 22px}
+.bil .cu .mayus{color:var(--gris)}
+.bil b{display:block;font-size:1.2rem;margin:.35em 0 .3em;letter-spacing:-.01em}
+.bil p{margin:0;color:#4a4e57;font-size:.93rem}
+.bil .ta{border-left:2px dashed var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--crema);border-radius:0 8px 8px 0}
+.bil .ta span{font-size:1.9rem}
+.bil .ta small{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--gris);writing-mode:vertical-rl;transform:rotate(180deg)}
+.bil::before,.bil::after{content:'';position:absolute;right:76px;width:20px;height:20px;border-radius:50%;background:var(--papel);border:2px solid var(--tinta)}
+.bil::before{top:-11px;clip-path:inset(50% 0 0 0)}.bil::after{bottom:-11px;clip-path:inset(0 0 50% 0)}
+.destinos{background:var(--tinta);border-radius:14px;overflow:hidden;color:var(--crema)}
+.dst{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px 22px;border-bottom:1px solid #262a33}
+.dst:last-child{border-bottom:0}
+.dst .pu{font-family:var(--mono);color:var(--ambar);font-size:1.25rem;font-weight:700}
+.dst b{font-size:1.08rem;text-transform:uppercase;letter-spacing:.06em}
+.dst small{display:block;color:#8d919a;font-size:.88rem;text-transform:none;letter-spacing:0;font-weight:400}
+.dst .ok{font-family:var(--mono);font-size:.78rem;color:var(--verde);border:1px solid #2c5c41;padding:.25em .7em;border-radius:4px;white-space:nowrap}
+.priv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.priv div{border-top:6px solid var(--tinta);padding-top:18px}
+.priv b{display:block;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em;margin:.3em 0 .4em}
+.priv p{margin:0;color:#4a4e57}
+.priv .ic{font-family:var(--mono);color:var(--gris);font-size:.8rem;letter-spacing:.12em}
+.faq{border-top:2px solid var(--tinta)}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 4px}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr 24px;align-items:center;font-weight:800;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{font-family:var(--mono);color:var(--gris);font-weight:600;font-size:.9rem}
+.faq summary::after{content:'↓';font-family:var(--mono);transition:transform .2s;text-align:right}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq p{margin:.7em 0 0 56px;color:#4a4e57;max-width:70ch}
+.aviso{margin:110px 0 0;background:var(--ambar);color:var(--tinta);padding:64px 20px;text-align:center;position:relative}
+.aviso::before{content:'';position:absolute;inset:0 0 auto 0;height:14px;background:repeating-linear-gradient(-45deg,var(--tinta) 0 14px,var(--ambar) 14px 28px)}
+.aviso .mayus{font-family:var(--mono)}
+.aviso h2{font-size:clamp(2rem,5vw,3.6rem);line-height:.95;margin:14px auto 12px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;max-width:18ch}
+.aviso p{margin:0 auto 28px;max-width:50ch;font-size:1.08rem}
+footer{background:var(--noche);color:#8d919a;padding:30px 20px}
+footer .in{max-width:1200px;margin:0 auto;display:flex;gap:14px 28px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+footer .marca img{width:28px;height:28px}
+.acc-bg{position:fixed;inset:0;z-index:100;background:rgba(8,9,12,.72);backdrop-filter:blur(3px);display:none;place-items:center;padding:20px}
+.acc-bg.on{display:grid}
+.acc{background:var(--tablero);color:var(--crema);border:1px solid #2a2e37;border-top:6px solid var(--ambar);border-radius:10px;padding:30px 28px 24px;width:min(400px,100%);position:relative;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.acc .mayus{color:var(--ambar);font-family:var(--mono)}
+.acc h3{font-size:1.9rem;line-height:1;margin:.35em 0 .2em;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.acc .sb{color:#9a9ea8;margin:0 0 20px;font-size:.95rem}
+.acc input[type=password]{width:100%;padding:14px;background:#000;border:1px solid #333845;border-radius:6px;color:var(--ambar2);font:1.1rem var(--mono);letter-spacing:.2em}
+.acc input[type=password]:focus{outline:2px solid var(--ambar);outline-offset:1px}
+.acc label{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:.9rem;color:#9a9ea8}
+.acc .bt{width:100%;margin-top:18px}
+.acc .bt:disabled{opacity:.6}
+.acc .msg{color:var(--rojo);font-family:var(--mono);font-size:.85rem;min-height:1.4em;margin-top:10px}
+.acc .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#8d919a;font-size:1.5rem}
+@media(max-width:1100px){.c i{width:14px;height:25px;font-size:.82rem}}
+@media(max-width:980px){.portada .in{grid-template-columns:1fr;gap:40px}.menu{display:none}.linea{grid-template-columns:1fr 1fr 1fr 1fr;row-gap:34px}.linea::before{display:none}.billetes{grid-template-columns:1fr 1fr}.priv{grid-template-columns:1fr}}
+@media(max-width:620px){.reloj{display:none}.marca b{font-size:.82rem;letter-spacing:.08em}.fila>:nth-child(4){display:none}.fila{grid-template-columns:auto auto minmax(0,1fr) auto}.barra .in{gap:10px;padding:10px 14px}.marca b{font-size:.74rem;letter-spacing:.05em}.marca img{width:28px;height:28px}.c i{width:12px;height:22px;font-size:.72rem}.panel{padding:12px 10px 10px}.linea{grid-template-columns:1fr 1fr}.billetes{grid-template-columns:1fr}.dst{grid-template-columns:52px 1fr}.dst .ok{display:none}.faq summary{grid-template-columns:40px 1fr 20px}.faq p{margin-left:40px}.portada{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){.c i.gira,.etq i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="in">
+  <a class="marca" href="#"><img src="escritorio/logo.svg" alt=""><b>HORAI<span>RIUM</span></b></a>
+  <nav class="menu"><a href="#ruta">Cómo funciona</a><a href="#servicios">Qué hace</a><a href="#destinos">Exportar</a><a href="#preguntas">Preguntas</a></nav>
+  <span class="sp"></span>
+  <span class="reloj" id="reloj">09:00</span>
+  <button class="bt am sm entrar" type="button">Entrar</button>
+</div></header>
+
+<section class="portada"><div class="in">
+  <div>
+    <span class="etq"><i></i>Todo en hora</span>
+    <h1>Todo el colegio,<em>a su hora.</em></h1>
+    <p class="lead">Grupos, docentes, aulas y recreos en un solo horario que cumple el Anexo IV. Tú completas ocho pasos; el motor hace el resto y te explica cada decisión.</p>
+    <div class="acc-fila"><button class="bt am entrar" type="button">Entrar en la aplicación</button><a class="bt li" href="#ruta">Ver el recorrido</a></div>
+    <div class="datos"><div><b>8</b><span>pasos guiados</span></div><div><b>0</b><span>conflictos en el ejemplo</span></div><div><b>6</b><span>formatos de salida</span></div></div>
+  </div>
+  <div class="panel" aria-hidden="true">
+    <div class="cab"><b>PRÓXIMAS CLASES</b><span id="dia">LUNES</span></div>
+    <div class="filas" id="filas"></div>
+    <div class="pie"><span>CENTRO DE EJEMPLO</span><span>DATOS INVENTADOS</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="ruta">
+  <div class="tit"><span class="num">LÍNEA 1</span><h2>Del curso vacío al horario hecho</h2><p>Ocho estaciones, siempre en el mismo orden. En cada una ves lo que falta y puedes volver atrás cuando quieras.</p></div>
+  <div class="linea">
+    <div class="est"><div class="pt">1</div><b>Centro y jornada</b><p>Días, franjas de 60 y 45 min, recreos y espacios.</p></div>
+    <div class="est"><div class="pt">2</div><b>Grupos</b><p>Cursos y alumnado de Religión y Valores.</p></div>
+    <div class="est"><div class="pt">3</div><b>Materias</b><p>Plan de estudios y mínimos del Anexo IV.</p></div>
+    <div class="est"><div class="pt">4</div><b>Profesorado</b><p>Cupo, tutorías y ficha de cada docente.</p></div>
+    <div class="est"><div class="pt">5</div><b>Reparto</b><p>Quién da qué, con equidad de carga.</p></div>
+    <div class="est"><div class="pt">6</div><b>Reglas</b><p>Obligaciones y peso de cada preferencia.</p></div>
+    <div class="est"><div class="pt">7</div><b>Generar</b><p>Alternativas, conflictos y ajustes a mano.</p></div>
+    <div class="est"><div class="pt">8</div><b>Recreos</b><p>Parejas fijas por puesto y reservas.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="servicios">
+  <div class="tit"><span class="num">SERVICIOS</span><h2>Lo que lleva a bordo</h2><p>Lo que normalmente se cuadra a mano en una hoja de cálculo, resuelto y explicado.</p></div>
+  <div class="billetes">
+    <div class="bil"><div class="cu"><span class="mayus">Motor</span><b>Busca sin descanso</b><p>Varios núcleos a la vez hasta dar con un horario sin conflictos, y después lo pule.</p></div><div class="ta"><span>⚙️</span><small>BILLETE 01</small></div></div>
+    <div class="bil"><div class="cu"><span class="mayus">Alternativas</span><b>Te dice cuál elegir</b><p>Genera varios horarios distintos, los compara y argumenta cuál es el mejor.</p></div><div class="ta"><span>⚖️</span><small>BILLETE 02</small></div></div>
+    <div class="bil"><div class="cu"><span class="mayus">Conflictos</span><b>Con propuesta de solución</b><p>Si algo no cabe, explica por qué y qué cambiar: docente, grupo, materia o espacio.</p></div><div class="ta"><span>🧭</span><small>BILLETE 03</small></div></div>
+    <div class="bil"><div class="cu"><span class="mayus">Apoyos</span><b>Nunca te quedas sin</b><p>Al menos dos apoyos por franja, y parejas de peer to peer por trimestre.</p></div><div class="ta"><span>🤝</span><small>BILLETE 04</small></div></div>
+    <div class="bil"><div class="cu"><span class="mayus">Desdobles</span><b>Cada clase, su aula</b><p>Religión y Valores se unen o se parten por alumnos y encuentran aula libre.</p></div><div class="ta"><span>🚪</span><small>BILLETE 05</small></div></div>
+    <div class="bil"><div class="cu"><span class="mayus">Coordinación</span><b>Reuniones de nivel</b><p>Los tutores de cada curso comparten una franja libre para coordinarse.</p></div><div class="ta"><span>🗓️</span><small>BILLETE 06</small></div></div>
+  </div>
+</section>
+
+<section class="sec" id="destinos">
+  <div class="tit"><span class="num">SALIDAS</span><h2>Destinos de tu horario</h2><p>Un clic y sale listo para imprimir, enviar o importar, sin volver a teclear nada.</p></div>
+  <div class="destinos">
+    <div class="dst"><span class="pu">A1</span><b>Raíces<small>Archivo de importación de horarios, con clases, cargos, apoyos y recreos.</small></b><span class="ok">EN HORA</span></div>
+    <div class="dst"><span class="pu">A2</span><b>Peñalara GHC<small>XML para abrir el horario en Peñalara.</small></b><span class="ok">EN HORA</span></div>
+    <div class="dst"><span class="pu">B1</span><b>Familias y claustro<small>Un PDF por grupo y otro por docente, con el logo del centro.</small></b><span class="ok">EN HORA</span></div>
+    <div class="dst"><span class="pu">B2</span><b>Sustituciones<small>Excel con una fila por docente, franja y día.</small></b><span class="ok">EN HORA</span></div>
+    <div class="dst"><span class="pu">C1</span><b>Inspección<small>Informe de áreas, carga lectiva, tutorías e incidencias.</small></b><span class="ok">EN HORA</span></div>
+    <div class="dst"><span class="pu">C2</span><b>Jornada reducida<small>Septiembre y junio, alternando la sesión que se quita cada semana.</small></b><span class="ok">EN HORA</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="tit"><span class="num">SEGURIDAD</span><h2>Tus datos viajan contigo</h2></div>
+  <div class="priv">
+    <div><span class="ic">01 · ACCESO</span><b>Con contraseña</b><p>La aplicación va cifrada: sin la contraseña del centro no se puede abrir.</p></div>
+    <div><span class="ic">02 · EQUIPO</span><b>En tu navegador</b><p>No hay servidor ni base de datos con los nombres del profesorado.</p></div>
+    <div><span class="ic">03 · COPIAS</span><b>Cuando quieras</b><p>Exporta un .json para llevar los datos a otro equipo o al curso siguiente.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="preguntas">
+  <div class="tit"><span class="num">INFORMACIÓN</span><h2>Preguntas frecuentes</h2></div>
+  <div class="faq">
+    <details><summary><span>01</span>¿Necesito instalar algo?</summary><p>No. Funciona en Chrome o Edge. Si quieres, desde el menú del navegador puedes instalarla como aplicación, con su icono y su ventana.</p></details>
+    <details><summary><span>02</span>¿Dónde se guardan los datos?</summary><p>En el navegador del equipo donde trabajas. Para llevarlos a otro ordenador, usa «Exportar datos (.json)» y luego «Importar». Haz una copia de vez en cuando.</p></details>
+    <details><summary><span>03</span>¿Puedo probarla sin meter mis datos?</summary><p>Sí. En «Inicio» pulsa «Cargar ejemplo»: es un centro inventado de 25 grupos que genera un horario sin conflictos.</p></details>
+    <details><summary><span>04</span>¿Qué pasa si el horario tiene conflictos?</summary><p>Te quedas con el mejor horario encontrado, con los conflictos marcados en rojo y propuestas para resolverlos. Puedes bloquear lo que te guste y volver a generar el resto.</p></details>
+    <details><summary><span>05</span>¿Sirve para Raíces?</summary><p>Sí. Importa los códigos de Raíces del centro y exporta el horario en el formato que Raíces acepta.</p></details>
+  </div>
+</section>
+
+<section class="aviso">
+  <span class="mayus">Último aviso</span>
+  <h2>El curso sale en septiembre</h2>
+  <p>Ocho pasos, un clic en «Generar» y todos los horarios del centro listos para imprimir.</p>
+  <button class="bt ti entrar" type="button">Entrar en la aplicación</button>
+</section>
+
+<footer><div class="in"><span class="marca"><img src="escritorio/logo.svg" alt=""><b>HORAI<span>RIUM</span></b></span><span>Aplicación creada por Ignacio Gómez del Agua</span></div></footer>
+
+<div class="acc-bg" id="acceso"><form class="acc" id="f">
+  <button class="x" type="button" id="cerrar" aria-label="Cerrar">×</button>
+  <span class="mayus">Control de acceso</span>
+  <h3>Entrar</h3><p class="sb">Escribe la contraseña del centro.</p>
+  <input type="password" id="c" placeholder="••••••••" autocomplete="current-password" aria-label="Contraseña">
+  <label><input type="checkbox" id="r" checked> Recordar en este equipo</label>
+  <button class="bt am" id="b">Entrar</button><div class="msg" id="m"></div>
+</form></div>
+
+<script>
+var ACCESO={"s":"rNNgbN7Y7Db+559w8GYBRg==","i":"d6sFLuwt/X8RRaKH","n":310000,"app":"app.dat"};
+(function(){
+  /* Panel de salidas: clases inventadas que van cambiando */
+  var CLASES=[['09:00','1ºA','Lengua','A11','En hora'],['09:00','3ºB','Matemát.','A23','En hora'],['09:00','5ºC','Science','A35','En hora'],['10:00','2ºA','Ed. Física','PAB','En pista'],['10:00','6ºB','Inglés','A42','En hora'],['10:00','I4A','Psicomotr.','SUM','En hora'],
+    ['11:00','PATIO','Recreo','P1','Vigilado'],['11:30','3ºA','Robótica','LAB','Desdoble'],['11:30','5ºA','Música','MUS','En hora'],['11:30','1ºC','Plástica','A13','En hora'],['12:30','3º','Reunión','SALA','Nivel'],['14:30','4ºB','Francés','A32','En hora'],
+    ['14:30','6ºA','Religión','A41','Unidos'],['15:15','I3A','Siesta','A01','Tutora'],['15:15','2ºC','Social S.','A23','En hora']];
+  var ANCHO=[5,5,10,4,8], TIT=['HORA','GRUPO','MATERIA','AULA','ESTADO'], N=6, filas=document.getElementById('filas'), celdas=[], k=0;
+  function celda(j,clase){ var c=document.createElement('div'); c.className=clase; for(var x=0;x<ANCHO[j];x++){ var i=document.createElement('i'); i.textContent=' '; c.appendChild(i);} return c; }
+  var th=document.createElement('div'); th.className='fila th';
+  for(var j=0;j<5;j++){ var s=document.createElement('span'); s.textContent=TIT[j]; s.style.width=(ANCHO[j]*19-2)+'px'; th.appendChild(s); }
+  filas.appendChild(th);
+  for(var f=0;f<N;f++){ var fila=document.createElement('div'); fila.className='fila'; var cf=[];
+    for(j=0;j<5;j++){ var c=celda(j,'c'+(j===4?' st':'')); fila.appendChild(c); cf.push(c);} filas.appendChild(fila); celdas.push(cf); }
+  function ajustaCab(){ var r=celdas[0]; [].forEach.call(th.children,function(s,n){ s.style.width=r[n].offsetWidth+'px'; s.style.display=getComputedStyle(r[n].parentNode.children[n]).display; }); th.style.gridTemplateColumns=getComputedStyle(celdas[0][0].parentNode).gridTemplateColumns; }
+  function pinta(cel,txt){ var s=(txt+'          ').slice(0,cel.children.length);
+    [].forEach.call(cel.children,function(i,n){ var ch=s[n]; if(i.textContent!==ch){ setTimeout(function(){ i.classList.remove('gira'); void i.offsetWidth; i.classList.add('gira'); setTimeout(function(){ i.textContent=ch; },150); }, n*45); } }); }
+  function ronda(){ for(var f=0;f<N;f++){ var d=CLASES[(k+f)%CLASES.length]; for(var j=0;j<5;j++) pinta(celdas[f][j],d[j]); celdas[f][4].classList.toggle('tarde',d[4]==='Desdoble'); } k=(k+N)%CLASES.length; }
+  ronda(); ajustaCab(); addEventListener('resize',ajustaCab);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(ronda,4000);
+  var DIAS=['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'];
+  function reloj(){ var d=new Date(); document.getElementById('reloj').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); document.getElementById('dia').textContent=DIAS[d.getDay()]; }
+  reloj(); setInterval(reloj,15000);
+
+  /* Acceso */
+  var bg=document.getElementById('acceso'),fm=document.getElementById('f'),ci=document.getElementById('c'),b=document.getElementById('b'),m=document.getElementById('m');
+  function b64(s){return Uint8Array.from(atob(s),function(x){return x.charCodeAt(0)})}
+  var G=ACCESO&&ACCESO.s?'horarios-acceso-'+ACCESO.s:'', datos=null;
+  function cargar(){ if(!datos) datos=fetch(ACCESO.app,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}); return datos; }
+  async function abrir(raw){ var d=b64((await cargar()).trim());
+    var key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ACCESO.i)},key,d);
+    var h=new TextDecoder().decode(t); document.open(); document.write(h); document.close(); }
+  async function derivar(p){ var x=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(ACCESO.s),iterations:ACCESO.n,hash:'SHA-256'},x,256)); }
+  function guardada(){ try{return localStorage.getItem(G)||sessionStorage.getItem(G)}catch(e){return null} }
+  function olvidar(){ try{localStorage.removeItem(G);sessionStorage.removeItem(G)}catch(e){} }
+  async function entrar(){
+    if(!ACCESO){ location.href='app.html'; return; }
+    var g=guardada(); if(g){ try{ await abrir(b64(g)); return; }catch(e){ olvidar(); } }
+    bg.classList.add('on'); m.textContent=''; setTimeout(function(){ci.focus()},50); cargar().catch(function(){});
+  }
+  [].forEach.call(document.querySelectorAll('.entrar'),function(x){x.addEventListener('click',entrar)});
+  document.getElementById('cerrar').onclick=function(){bg.classList.remove('on')};
+  bg.addEventListener('click',function(e){if(e.target===bg)bg.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')bg.classList.remove('on')});
+  fm.onsubmit=async function(e){ e.preventDefault(); b.disabled=true; m.textContent='';
+    try{ await cargar(); }catch(x){ datos=null; m.textContent='No se ha podido cargar la aplicación. Comprueba la conexión.'; b.disabled=false; return; }
+    try{ var raw=await derivar(ci.value); var s=btoa(String.fromCharCode.apply(null,raw));
+      try{(document.getElementById('r').checked?localStorage:sessionStorage).setItem(G,s)}catch(x){}
+      await abrir(raw); }
+    catch(x){ olvidar(); m.textContent='Contraseña incorrecta.'; b.disabled=false; ci.select(); } };
+  if(location.hash==='#entrar') entrar();
+  if('serviceWorker' in navigator&&location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

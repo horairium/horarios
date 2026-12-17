@@ -1,0 +1,9 @@
+HORAIRIUM (versión web)
+Aplicación creada por Ignacio Gómez del Agua
+
+Publicar: sube el contenido de esta carpeta a cualquier servidor web (por ejemplo, la web del centro,
+GitHub Pages o Netlify). No necesita base de datos ni nada instalado en el servidor.
+Usar: abre la dirección en Chrome o Edge. Para tenerla como aplicación: menú del navegador > Instalar.
+Datos: la app empieza vacía. «Guardar» guarda en el navegador de cada persona y en ese equipo.
+Para llevar los datos a otro equipo o navegador: «Exportar datos (.json)» y, en el otro, «Importar».
+Borrar los datos del sitio en el navegador borra también lo guardado: exporta una copia de vez en cuando.
